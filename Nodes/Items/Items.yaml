@@ -1,0 +1,151 @@
+Name: Items
+Type: FolderType
+Children:
+- Name: PlcManager
+  Type: ObjectLibraryItem
+  Description: {"LocaleId":"","Text":"PLC Manager - FactoryTalk Optix Library\n\nAuthor: Rafal Kacprzyk\nTested with: FactoryTalk Optix 1.8.1, RA EtherNet/IP driver\n\n\nOVERVIEW\n\nPLC Manager is a drop-in tool for FactoryTalk Optix applications. It lets operators browse the tags of a Rockwell controller and add them to an existing station at runtime, without opening FactoryTalk Optix Studio.\n\nImported tags are kept through retentivity, so their NodeIds stay the same after a restart and OPC UA clients keep working.\n\n\nUSAGE\n\n1. Import the library into your project. This adds the PlcManager folder.\n2. Place OpenPlcManagerButton (or any button that opens PlcManagerDialog) anywhere in your application.\n3. Run the application. PLC Manager finds all RA EtherNet/IP drivers and their stations. You can then:\n   - browse controller tags online and add new tags to any defined station,\n   - view live tag values,\n   - delete stations,\n   - export the retentivity storage with the tags added at runtime.\n\n\nREQUIREMENTS\n\n1. Allow runtime tag import\n\nOn every RA EtherNet/IP driver that PLC Manager should use, set:\nAllowRuntimeTagImport = True\n\nWithout this setting, the driver rejects online tag import at runtime.\n\n2. Run the type import script (recommended)\n\nIn Studio, run PlcManager/Logic/ImporterLogic -> ImportTypesForAllStations. Then save the project and deploy it.\n\nFor every RA station, the script:\n- adds a TagImporter to the station if it is missing,\n- imports all controller data types (UDTs) online, without changing existing tags,\n- adds the station's Tags folder to PlcManager/PlcTagsRetentivityStorage, so tags added at runtime persist.\n\nWithout the script, the library still works, but only with the data types that are already in the project. Runtime import of a tag whose data type is missing is blocked, and the user is asked to import the types in Studio first. Run the script again whenever new UDTs appear in the controller.\n\n\nEXPORTING THE RETENTIVITY STORAGE\n\nTags added at runtime can be exported directly from the running application, so they can be brought back into the Studio project.\n\n1. Open PLC Manager in the web client and click the Download button in the header of the main dialog.\n   The application merges the storage data into a single complete file and downloads it as PlcTagsRetentivityStorage.db.\n2. Copy the downloaded file to the ApplicationFiles folder of your project.\n3. Open the project in FactoryTalk Optix Studio and synchronize the retentivity storage (PlcManager/PlcTagsRetentivityStorage).\n   The tags added at runtime then become part of the project.\n\nFor the download to work, PlcTagsRetentivityStorage.db must be listed in AllowedLocalSources of the WebPresentationEngine.\n\n\nNOTES\n\n- Stations are defined in Studio. The \"Add station (DEMO)\" option in runtime is for testing only: DEMO stations are not retentive, so they and their tags are lost on restart.\n- Resources: icons and file paths are read from PlcManager/Resources. Change them there, not in code.\n- PLC errors: connection errors and timeouts (60 s per station) are logged and the station is skipped."}
+  Children:
+  - Name: LibraryItemGuid
+    Type: BaseDataVariableType
+    DataType: Guid
+    Value: "8635b46a51e950ebbc345d1a128c5b9d"
+  - Name: LibraryItemVersion
+    Type: BaseDataVariableType
+    DataType: UInt32
+    Value: 1
+  - Name: PlcManager
+    Type: FolderType
+    Children:
+    - File: Logic/Logic.yaml
+    - File: Types/Types.yaml
+    - File: UI/UI.yaml
+    - Name: PlcTagsRetentivityStorage
+      Type: RetentivityStorage
+      Children:
+      - Name: Nodes
+        Type: BaseObjectType
+      - Name: WriteDelay
+        Type: BaseDataVariableType
+        DataType: Duration
+        ReferenceType: HasProperty
+      - Name: DeltaObserverEnabled
+        Type: BaseDataVariableType
+        DataType: Boolean
+        ReferenceType: HasProperty
+        Value: true
+      - Class: Reference
+        Target: ns=9;i=8
+        Direction: Forward
+      - Class: Reference
+        Target: ns=9;i=14
+        Direction: Forward
+    - Class: Reference
+      Type: HasOwnedType
+      Target: g=aa524d4c420c595ca59a11fc0f21496e
+    - Name: Resources
+      Type: BaseObjectType
+      Children:
+      - Name: FolderIcon
+        Type: BaseDataVariableType
+        DataType: ResourceUri
+        Value: "ns=4;%PROJECTDIR%/imgs/PlcManager/folder.svg"
+      - Name: TagIcon
+        Type: BaseDataVariableType
+        DataType: ResourceUri
+        Value: "ns=4;%PROJECTDIR%/imgs/PlcManager/tag_row.svg"
+      - Name: CheckWhite
+        Type: BaseDataVariableType
+        DataType: ResourceUri
+        Value: "ns=4;%PROJECTDIR%/imgs/PlcManager/check_white.svg"
+      - Name: ChevronMuted
+        Type: BaseDataVariableType
+        DataType: ResourceUri
+        Value: "ns=4;%PROJECTDIR%/imgs/PlcManager/chevron_muted.svg"
+      - Name: ChevronRight
+        Type: BaseDataVariableType
+        DataType: ResourceUri
+        Value: "ns=4;%PROJECTDIR%/imgs/PlcManager/chevron_right.svg"
+      - Name: Close
+        Type: BaseDataVariableType
+        DataType: ResourceUri
+        Value: "ns=4;%PROJECTDIR%/imgs/PlcManager/close.svg"
+      - Name: DeleteWhite
+        Type: BaseDataVariableType
+        DataType: ResourceUri
+        Value: "ns=4;%PROJECTDIR%/imgs/PlcManager/delete_white.svg"
+      - Name: Delete
+        Type: BaseDataVariableType
+        DataType: ResourceUri
+        Value: "ns=4;%PROJECTDIR%/imgs/PlcManager/delete.svg"
+      - Name: Driver
+        Type: BaseDataVariableType
+        DataType: ResourceUri
+        Value: "ns=4;%PROJECTDIR%/imgs/PlcManager/driver.svg"
+      - Name: Edit
+        Type: BaseDataVariableType
+        DataType: ResourceUri
+        Value: "ns=4;%PROJECTDIR%/imgs/PlcManager/edit.svg"
+      - Name: EyeWhite
+        Type: BaseDataVariableType
+        DataType: ResourceUri
+        Value: "ns=4;%PROJECTDIR%/imgs/PlcManager/eye_white.svg"
+      - Name: Eye
+        Type: BaseDataVariableType
+        DataType: ResourceUri
+        Value: "ns=4;%PROJECTDIR%/imgs/PlcManager/eye.svg"
+      - Name: Filter
+        Type: BaseDataVariableType
+        DataType: ResourceUri
+        Value: "ns=4;%PROJECTDIR%/imgs/PlcManager/filter.svg"
+      - Name: Info
+        Type: BaseDataVariableType
+        DataType: ResourceUri
+        Value: "ns=4;%PROJECTDIR%/imgs/PlcManager/info.svg"
+      - Name: NetworkWhite
+        Type: BaseDataVariableType
+        DataType: ResourceUri
+        Value: "ns=4;%PROJECTDIR%/imgs/PlcManager/network_white.svg"
+      - Name: Network
+        Type: BaseDataVariableType
+        DataType: ResourceUri
+        Value: "ns=4;%PROJECTDIR%/imgs/PlcManager/network.svg"
+      - Name: Ok
+        Type: BaseDataVariableType
+        DataType: ResourceUri
+        Value: "ns=4;%PROJECTDIR%/imgs/PlcManager/ok.svg"
+      - Name: Plus
+        Type: BaseDataVariableType
+        DataType: ResourceUri
+        Value: "ns=4;%PROJECTDIR%/imgs/PlcManager/plus.svg"
+      - Name: RefreshWhite
+        Type: BaseDataVariableType
+        DataType: ResourceUri
+        Value: "ns=4;%PROJECTDIR%/imgs/PlcManager/refresh_white.svg"
+      - Name: Refresh
+        Type: BaseDataVariableType
+        DataType: ResourceUri
+        Value: "ns=4;%PROJECTDIR%/imgs/PlcManager/refresh.svg"
+      - Name: Search
+        Type: BaseDataVariableType
+        DataType: ResourceUri
+        Value: "ns=4;%PROJECTDIR%/imgs/PlcManager/search.svg"
+      - Name: TagWhite
+        Type: BaseDataVariableType
+        DataType: ResourceUri
+        Value: "ns=4;%PROJECTDIR%/imgs/PlcManager/tag_white.svg"
+      - Name: Tag
+        Type: BaseDataVariableType
+        DataType: ResourceUri
+        Value: "ns=4;%PROJECTDIR%/imgs/PlcManager/tag.svg"
+      - Name: RetentivityFile
+        Type: BaseDataVariableType
+        DataType: ResourceUri
+        Value: "ns=4;%APPLICATIONDIR%/PlcTagsRetentivityStorage.db"
+      - Name: DownloadFile
+        Type: BaseDataVariableType
+        DataType: ResourceUri
+        Value: "ns=4;%PROJECTDIR%/PlcManagerExport/PlcTagsRetentivityStorage.db"
+      - Name: DownloadFilePath
+        Type: BaseDataVariableType
+        DataType: String
+        Value: "%PROJECTDIR%\\PlcManagerExport\\PlcTagsRetentivityStorage.db"
